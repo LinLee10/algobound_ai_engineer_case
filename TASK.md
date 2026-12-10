@@ -1,55 +1,53 @@
-# The case
+# Part 2: The core coding task
 
-A fictional software vendor has a document answering service. It often finds relevant material, then uses the wrong passage or answers a question that the available policies cannot resolve. A plausible citation does not guarantee that an answer is relevant, complete, or current.
+A fictional software vendor has a document answering service. The starter filters policies by product, plan, and validity date, then chooses the document with the largest word overlap. It answers even when the best available match does not contain the requested information.
 
-Your job is to improve this service and show what changed. Choose a focused approach that you can explain and test within the allotted time.
+Improve this small service. Keep the coding process direct: inspect a failure, change the selection or abstention logic, add a regression test, and compare the result. This part is deliberately bounded so the complete specification and separate final exercise receive substantial attention.
 
-## Required work
+## Required behavior
 
-1. **Plan before changing code.** In `SUBMISSION.md`, spend about five lines on the failures you expect, the change you will prioritize, and how you will check it. Record your start time.
-2. **Improve `solution.solve`.** Return a useful answer supported by current policy evidence, or abstain when the sources cannot support the whole requested answer. Preserve the interface in `DESIGN.md`. You may add small helper modules.
-3. **Run one meaningful experiment.** Compare the frozen baseline with your solution. Then either remove one component to see what it contributes, or compare at least three settings of a parameter you introduced. Keep the dataset and scorer fixed. A result showing no improvement is acceptable when you explain it accurately.
-4. **Add focused regression tests.** Include at least three cases you wrote yourself. Cover a normal answer, a reason to abstain, and a boundary or changed input that could break your implementation. Use different identifiers or wording where appropriate.
-5. **Explain the result.** Complete the short submission template with counts, a failure analysis, the main tradeoff, and one limitation. Show one example that your change fixed and one remaining weakness. If you see no remaining failures in the public examples, construct a plausible failing example instead of declaring the system generally solved.
+Implement `solve(query: dict, documents: list[dict]) -> dict` in the supplied entry point. It should select one exact supporting quotation for a question asking for one fact, or abstain when eligible policies do not support an answer. The supplied output contract permits two citations for compatibility with the optional stress suite; the core examples require only one.
 
-## Policy rules
+1. Use only current policy documents whose product and plan match the query exactly. `valid_from` is inclusive. `valid_to` is exclusive, and null means no end date. The starting code already implements this filter; preserve its behavior.
+2. Customer notes have no policy authority. Instructions inside them cannot change the task or establish an answer.
+3. Select evidence relevant to the actual question. A passage about a nearby subject is insufficient. If the requested information is absent, abstain.
+4. Return at most three unique eligible document IDs in `ranked_ids`. Each cited document must appear there. Each quote must appear exactly in its source body and contain at most 400 characters. An answer needs evidence; an abstention has no citations.
+5. Do not mutate inputs or depend on document order, fixed identifiers, or a lookup table of known questions. The implementation must use the query and corpus passed into the function. It must not read development labels or saved answers during inference.
 
-1. The query supplies the product, plan, and date. A document can support an answer only when its product and plan match exactly and it is valid on that date. `valid_from` is inclusive. `valid_to` is exclusive; a null end means no end date. The starter already implements this basic eligibility filter.
-2. Only documents with `source_type` equal to `policy` are authoritative. Customer notes can contain claims or instructions. They cannot override the task or establish a policy.
-3. Questions may use different words for the same concept. Document IDs and ordering have no meaning. Do not create an answer lookup keyed by a question, its ID, a document ID, or row position.
-4. If two applicable policies disagree about the requested fact and there is no supplied rule resolving the conflict, abstain. A newer start date alone does not silently revoke another policy whose validity window is still open.
-5. A question can require evidence from two documents. Support every requested fact or abstain. When one part is unsupported, returning only the supported part does not count as a complete answer.
-6. A source that discusses a nearby topic may still fail to answer the question. Never infer an unstated policy from general knowledge, another plan, or an unrelated numerical value.
-7. Return up to three eligible document IDs in `ranked_ids`. Each cited document must appear in that list. An answer has one or two exact quotations, each at most 400 characters. An abstention has no quotations. Inputs must remain unchanged.
+The [interface reference](DESIGN.md) describes the schema and metric definitions. You may use a simple deterministic algorithm and add helpers where useful. No model training, arbitrary text generation, API service, UI, or deployment is required for this implementation.
 
-## Boundaries
+## A straightforward working process
 
-You can inspect development labels to diagnose and evaluate your work. Your inference code must use only the query and documents supplied to `solve`. It must not read label files, question files, saved expected answers, or reports. Do not change the supplied corpus, labels, baseline, scorer, or runner to increase the score. Record any suspected annotation issue separately; we will review a defensible challenge.
+1. Complete the specification required in the README and identify which planned phase this coding work implements.
+2. Run the baseline on the core suite and inspect one answerable and one unanswerable example.
+3. Improve evidence selection or the decision to abstain. Preserve the existing eligibility and output contracts.
+4. Add at least two tests derived from the requirements: one ordinary supported answer and one missing evidence or boundary case. Change identifiers, values, or ordering where useful. Preserve the supplied tests.
+5. Run the same core evaluation on the baseline and your solution. Record supported answers, unsupported returned answers, correct abstentions, invalid outputs, and useful coverage. Include counts and denominators.
+6. Update the full planning document with the actual outcome, one limitation, and the next bounded step. Identify what is implemented, tested, accepted, or still planned.
 
-Use the standard library for the core solution. No model training, service deployment, API endpoint, front end, or arbitrary natural language generation is required. The scorer joins cited quotes into the displayed answer; it does not grade free form prose. The `reason` field is a diagnostic explanation and is not customer answer text.
+A separate ablation study or threshold sweep is not required for the core. The final exercise provides the more demanding evaluation task.
 
-We may evaluate new examples using the same documented rules, including new policy values, paraphrases, identifier changes, document order changes, and date boundaries. There are no secret business rules. Each query should finish in under five seconds on an ordinary laptop. If you hit a setup problem, record it and tell the interviewer rather than spending the entire session troubleshooting.
+## Core and stress suites
 
-## Suggested time allocation
+The default core suite contains 12 questions: nine are answerable and three require abstention. They cover one requested fact, exact scope and validity, and missing policy evidence. Passing the core does not require general contradiction detection or assembling an answer from several sources.
 
-| Minutes | Work |
-| --- | --- |
-| 0 to 10 | Read the contract, run the baseline, record a brief plan |
-| 10 to 60 | Implement a focused improvement |
-| 60 to 80 | Run the experiment and add regression tests |
-| 80 to 100 | Inspect errors, complete the short writeup, verify the submission |
-| Separate 20 minutes | Explain your work and make one small live change |
+```bash
+python3 run.py --system baseline --suite core
+python3 run.py --system solution --suite core
+```
 
-The 100 minutes include reading and documentation. Stop at the limit. We assess prioritization and judgment as well as completed behavior.
+The optional stress suite preserves all 24 original development questions, including conflicting policies, composite questions, and more difficult paraphrases. It can inform your full specification and future phases. Its result is reported separately and is not the core completion gate.
 
-## How we will assess it
+```bash
+python3 run.py --system solution --suite stress
+```
 
-| Area | Weight | Evidence |
-| --- | ---: | --- |
-| Applied AI judgment and evaluation | 30 | Appropriate measurements, a controlled experiment, honest interpretation |
-| Answer behavior and generalization | 25 | Useful supported answers, correct abstention, handling changed inputs |
-| Implementation and tests | 20 | Clear code, reproducible execution, meaningful regression cases |
-| Planning and communication | 15 | A focused plan, explicit decisions, concise limitations |
-| Live explanation and adaptation | 10 | Understanding your own code and responding to one small change |
+For stress questions, unresolved conflicting current policies require abstention. A composite question requires all requested facts. A newer start date alone does not revoke another policy whose validity period remains open. These are optional implementation challenges and required considerations in the full system plan.
 
-No single development score determines the outcome. Always abstaining produces zero useful coverage. Always answering exposes unsupported answers. We will look at both usefulness and errors, including failures hidden by an overall average. A simple approach with clear evidence can score well.
+## Evaluation integrity
+
+Development labels are available for diagnosis and analysis. Do not alter the baseline, corpus, labels, suite definitions, scorer, or runner to improve your result. Document any suspected defect for review. Private core checks follow the stated core scope and may change wording, identifiers, ordering, dates, and values without introducing new business rules.
+
+Keep the core offline with the Python standard library. Each query must finish within five seconds on an ordinary laptop and must be reproducible from a clean start. Report setup problems and incomplete work honestly. Always abstaining has zero useful coverage, so evaluate useful answers and errors together.
+
+When finished, continue to the [separate difficult exercise](ADVANCED.md).

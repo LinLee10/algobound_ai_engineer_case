@@ -4,6 +4,8 @@
 
 Implement `solve(query: dict, documents: list[dict]) -> dict` in `solution.py`.
 
+The required core suite uses questions asking for one fact or missing evidence. A single citation is sufficient for an answerable core case. The unchanged schema also supports two citations for the optional stress suite. General contradiction detection and multi document answers belong to the full system specification and optional stress implementation.
+
 | Input | Fields |
 | --- | --- |
 | Query | `id`, `text`, `product`, `plan`, `as_of` |
@@ -28,7 +30,7 @@ An abstention uses `"status": "abstain"` and `"citations": []`. Its ranked IDs m
 
 ## Evaluation
 
-The runner calls the selected system on every development question, validates its output, and compares evidence with the supplied annotations. It writes a report with aggregate counts, metrics, per question outputs, and errors. Exceptions, input mutation, and invalid outputs remain in the evaluation denominators.
+The runner calls the selected system on every question in the selected suite, validates its output, and compares evidence with the supplied annotations. The default `core` suite has 12 questions; `stress` includes all 24. It writes a report with the selected suite, aggregate counts, metrics, per question outputs, and errors. Exceptions, input mutation, and invalid outputs remain in the evaluation denominators. Compare systems on the same suite and report which suite was used.
 
 A supported answer must be structurally valid, cite an acceptable complete bundle of documents, and include the annotated support span for every cited document inside exact quotations. Extra irrelevant citations do not earn credit. A quote must appear verbatim in its source body and its source must be eligible. This checks a narrow, reproducible evidence contract, not arbitrary semantic entailment.
 
