@@ -1,0 +1,24 @@
+{"id": "q01", "text": "How long are audit logs retained?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q02", "text": "Where are customer files stored?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q03", "text": "How many people may join a workspace, including pending invitations?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q04", "text": "Which file format is used for data exports?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q05", "text": "How frequently are backups created?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q06", "text": "How long after creation can a backup be restored?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q07", "text": "Which identity provider protocol enables single sign on?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q08", "text": "What is the deadline for requesting a refund?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q09", "text": "When do I lose access after cancellation?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q10", "text": "What is the largest attachment I can upload?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q11", "text": "Who is permitted to export audit logs?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q12", "text": "Who can hand over workspace ownership?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q13", "text": "How are stored files encrypted?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q14", "text": "What is the recovery deadline for a deleted attachment?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q15", "text": "How long are audit logs retained and who may export them?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q16", "text": "What is the refund request deadline and when does access stop after cancellation?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q17", "text": "How long are audit logs retained?", "product": "Helio", "plan": "Team", "as_of": "2026-05-31"}
+{"id": "q18", "text": "How long are audit logs retained?", "product": "Helio", "plan": "Scale", "as_of": "2026-09-15"}
+{"id": "q19", "text": "What is the target for the first support response?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q20", "text": "Which Swiss city stores backup copies of customer files?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q21", "text": "What percentage uptime does the service guarantee?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q22", "text": "Can SCIM automatically deactivate accounts on this plan?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q23", "text": "What is the maximum number of offline mobile devices?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}
+{"id": "q24", "text": "What is the refund request deadline and the card processing fee percentage?", "product": "Helio", "plan": "Team", "as_of": "2026-09-15"}

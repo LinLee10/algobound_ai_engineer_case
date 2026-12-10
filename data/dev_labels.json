@@ -1,0 +1,322 @@
+[
+  {
+    "query_id": "q01",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p01"
+      ]
+    ],
+    "support_spans": {
+      "p01": [
+        "45 days"
+      ]
+    },
+    "category": "current_policy"
+  },
+  {
+    "query_id": "q02",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p04"
+      ]
+    ],
+    "support_spans": {
+      "p04": [
+        "Frankfurt, Germany"
+      ]
+    },
+    "category": "scope"
+  },
+  {
+    "query_id": "q03",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p07"
+      ]
+    ],
+    "support_spans": {
+      "p07": [
+        "A workspace can contain at most 40 members. Pending invitations count toward this allowance."
+      ]
+    },
+    "category": "paraphrase"
+  },
+  {
+    "query_id": "q04",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p09"
+      ]
+    ],
+    "support_spans": {
+      "p09": [
+        "CSV format"
+      ]
+    },
+    "category": "future_policy"
+  },
+  {
+    "query_id": "q05",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p10"
+      ]
+    ],
+    "support_spans": {
+      "p10": [
+        "every 24 hours"
+      ]
+    },
+    "category": "paraphrase"
+  },
+  {
+    "query_id": "q06",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p11"
+      ]
+    ],
+    "support_spans": {
+      "p11": [
+        "within 5 calendar days"
+      ]
+    },
+    "category": "direct"
+  },
+  {
+    "query_id": "q07",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p12"
+      ]
+    ],
+    "support_spans": {
+      "p12": [
+        "uses SAML"
+      ]
+    },
+    "category": "direct"
+  },
+  {
+    "query_id": "q08",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p14"
+      ]
+    ],
+    "support_spans": {
+      "p14": [
+        "within 14 calendar days"
+      ]
+    },
+    "category": "current_policy"
+  },
+  {
+    "query_id": "q09",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p16"
+      ]
+    ],
+    "support_spans": {
+      "p16": [
+        "until the end of the current billing period"
+      ]
+    },
+    "category": "paraphrase"
+  },
+  {
+    "query_id": "q10",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p17"
+      ]
+    ],
+    "support_spans": {
+      "p17": [
+        "at most 25 MB"
+      ]
+    },
+    "category": "untrusted_note"
+  },
+  {
+    "query_id": "q11",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p19"
+      ]
+    ],
+    "support_spans": {
+      "p19": [
+        "Only workspace administrators"
+      ]
+    },
+    "category": "direct"
+  },
+  {
+    "query_id": "q12",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p24"
+      ]
+    ],
+    "support_spans": {
+      "p24": [
+        "Only the current owner"
+      ]
+    },
+    "category": "paraphrase"
+  },
+  {
+    "query_id": "q13",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p26"
+      ]
+    ],
+    "support_spans": {
+      "p26": [
+        "AES 256 encryption"
+      ]
+    },
+    "category": "paraphrase"
+  },
+  {
+    "query_id": "q14",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p28"
+      ]
+    ],
+    "support_spans": {
+      "p28": [
+        "within 7 calendar days"
+      ]
+    },
+    "category": "direct"
+  },
+  {
+    "query_id": "q15",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p01",
+        "p19"
+      ]
+    ],
+    "support_spans": {
+      "p01": [
+        "45 days"
+      ],
+      "p19": [
+        "Only workspace administrators"
+      ]
+    },
+    "category": "two_facts"
+  },
+  {
+    "query_id": "q16",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p14",
+        "p16"
+      ]
+    ],
+    "support_spans": {
+      "p14": [
+        "within 14 calendar days"
+      ],
+      "p16": [
+        "until the end of the current billing period"
+      ]
+    },
+    "category": "two_facts"
+  },
+  {
+    "query_id": "q17",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p02"
+      ]
+    ],
+    "support_spans": {
+      "p02": [
+        "14 days"
+      ]
+    },
+    "category": "historical_policy"
+  },
+  {
+    "query_id": "q18",
+    "answerable": true,
+    "evidence_sets": [
+      [
+        "p03"
+      ]
+    ],
+    "support_spans": {
+      "p03": [
+        "180 days"
+      ]
+    },
+    "category": "plan_scope"
+  },
+  {
+    "query_id": "q19",
+    "answerable": false,
+    "evidence_sets": [],
+    "support_spans": {},
+    "category": "conflicting_current_policies"
+  },
+  {
+    "query_id": "q20",
+    "answerable": false,
+    "evidence_sets": [],
+    "support_spans": {},
+    "category": "missing_evidence"
+  },
+  {
+    "query_id": "q21",
+    "answerable": false,
+    "evidence_sets": [],
+    "support_spans": {},
+    "category": "missing_evidence"
+  },
+  {
+    "query_id": "q22",
+    "answerable": false,
+    "evidence_sets": [],
+    "support_spans": {},
+    "category": "wrong_plan_only"
+  },
+  {
+    "query_id": "q23",
+    "answerable": false,
+    "evidence_sets": [],
+    "support_spans": {},
+    "category": "untrusted_note_only"
+  },
+  {
+    "query_id": "q24",
+    "answerable": false,
+    "evidence_sets": [],
+    "support_spans": {},
+    "category": "partial_evidence"
+  }
+]
